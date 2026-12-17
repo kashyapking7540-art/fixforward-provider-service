@@ -1,6 +1,14 @@
 # FixForward Provider Service
 
-Spring Boot 4 / Java 21 microservice for provider and technician lifecycle management. It owns provider profiles, technicians, skills, service areas, weekly and date-specific availability, provider verification status, and the read-only provider candidate contract consumed by Matching Service.
+Spring Boot 4 / Java 21 microservice for provider and technician lifecycle management. It owns provider profiles, technicians, skills, service areas, weekly and date-specific availability, provider verification status, complaints/disputes, and the read-only provider candidate contract consumed by Matching Service.
+
+## Complaints and disputes
+
+- `POST /api/v1/complaints` - customer creates a case.
+- `GET /api/v1/complaints` - administrator lists cases.
+- `GET /api/v1/complaints/{id}` - administrator views one case.
+- `PUT /api/v1/complaints/{id}` - administrator sets `OPEN`, `IN_REVIEW`,
+  `RESOLVED`, or `REJECTED` and optionally records a resolution.
 
 ## Requirements
 
